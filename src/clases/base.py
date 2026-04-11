@@ -13,4 +13,48 @@ que sea "solo base".
 
 Sirve para obligarte a ti y a tu compañero a seguir las 
 mismas reglas.
+
+RECUERDA QUE HAY QUE BORRAR ESTO ANTES DE ENTREGARLO
 """
+
+from abc import ABC, abstractmethod
+
+class PokemonBase(ABC):
+    def __init__(self, nombre="Sin pokemon", descripcion="No descripcion", ataque=0, defensa=0, vida=0, nivel=0, evolucion=1, atrapado=False):
+        self.nombre = nombre
+        self.descripcion = descripcion
+        self.ataque = ataque
+        self.defensa = defensa
+        self.vida = vida
+        self.nivel = nivel
+        self.evolucion = evolucion
+        self.atrapado = atrapado
+
+    @abstractmethod
+    def hablar(self):
+        pass
+
+    @abstractmethod
+    def actualizar(self):
+        pass
+
+    @abstractmethod
+    def detallesPokemon(self):
+        pass
+
+    @abstractmethod
+    def entrenar(self):
+        pass
+
+class Entrenamiento(ABC):
+    @abstractmethod
+    def subirAtaque(self):
+        pass
+
+    @abstractmethod
+    def subirDefensa(self):
+        pass
+
+    @abstractmethod
+    def subirVida(self):
+        pass
