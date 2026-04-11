@@ -32,8 +32,10 @@ class Pokemon(PokemonBase):
         if self.nivel >= 100 and self.evolucion < 3:
             self.nivel = 0
             self.evolucion += 1
-            print(f"\n¡{self.nombre} está evolucionando! Ahora es etapa {self.evolucion}")
-            # Aquí luego agregaremos lógica para cambiar el nombre automáticamente
+
+            if hasattr(self, "lista_evolucion"):
+                self.nombre=self.lista_evolucion[self.evolucion-1]
+                print(f"Increible! ahora es un {self.nombre}")
 
     def subirAtaque(self):
         self.ataque += 20

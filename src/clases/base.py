@@ -33,7 +33,7 @@ class PokemonBase(ABC):
     @abstractmethod
     def hablar(self):
         pass
-
+        
     @abstractmethod
     def actualizar(self):
         pass
