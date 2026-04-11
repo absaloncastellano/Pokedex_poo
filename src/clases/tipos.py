@@ -2,7 +2,7 @@
 aqui agua, fuwrgo, etc
 """
 
-from clases.pokemon import PokemonConEntrenamiento
+from clases.Datos_pokemon import PokemonConEntrenamiento
 
 class PokemonAgua(PokemonConEntrenamiento):
     def __init__(self, nombre, descripcion, ataque, defensa, vida):

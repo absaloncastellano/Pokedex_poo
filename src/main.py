@@ -1,4 +1,6 @@
 from clases.tipos import PokemonAgua, PokemonFuego, PokemonElectrico, PokemonHierba
+from clases.Pokemons import Pokedex
+
 
 def iniciar_juego():
     print("--- BIENVENIDO A LA POKÉDEX ---")
@@ -13,15 +15,20 @@ def iniciar_juego():
 
     opcion = input("Selecciona un número: ")
 
-    if opcion == "1":
-        mi_poki = PokemonAgua("Squirtle", "Tortuga de agua", 50, 40, 100)
+    if opcion == "1":   
+        datos = Pokedex("squirtle")
+        mi_poki=PokemonAgua(datos["evolucion"][0],datos["descripcion"],datos["ataque"],datos["defemsa"],datos["vida"])
     elif opcion == "2":
-        mi_poki = PokemonFuego("Charmander", "Lagartija", 50, 40, 100)
+        datos = Pokedex("Charmander")
+        mi_poki=PokemonFuego(datos["evolucion"][0],datos["descripcion"],datos["ataque"],datos["defemsa"],datos["vida"])
     elif opcion == "3":
-        mi_poki = PokemonElectrico("Pikachu", "Ratón", 50, 40, 100)
+        datos = Pokedex("pikachu")
+        mi_poki=PokemonElectrico(datos["evolucion"][0],datos["descripcion"],datos["ataque"],datos["defemsa"],datos["vida"])
     else:
-        mi_poki = PokemonHierba("Bulbasaur", "Semilla", 50, 40, 100)
+        datos = Pokedex("bulbasaur")
+        mi_poki=PokemonHierba(datos["evolucion"][0],datos["descripcion"],datos["ataque"],datos["defemsa"],datos["vida"])
 
+    mi_poki.lista_evolucion = datos["evolucion"]
     return mi_poki
 
 def menu_entrenamiento(mi_poki):
